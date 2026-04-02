@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayekiu — Smart Digital Solutions</title>
+<meta name="description" content="Ayekiu helps entrepreneurs, startups, and businesses scale with premium digital services including branding, automation, web development, and social media management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050510;
+  --bg2:#0a0a1a;
+  --bg3:#0d0d20;
+  --surface:#111128;
+  --surface2:#161630;
+  --border:#ffffff12;
+  --border2:#ffffff20;
+  --text:#f0f0ff;
+  --text2:#a0a0c0;
+  --text3:#6060a0;
+  --accent:#7c5cfc;
+  --accent2:#5c8afc;
+  --neon:#00e5ff;
+  --neon2:#bf5cfc;
+  --grad:linear-gradient(135deg,#7c5cfc,#5c8afc);
+  --grad2:linear-gradient(135deg,#7c5cfc,#00e5ff);
+  --grad3:linear-gradient(135deg,#bf5cfc,#7c5cfc);
+  --glow:0 0 40px #7c5cfc40;
+  --glow2:0 0 60px #5c8afc30;
+  --r:12px;
+  --r2:20px;
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:default;
+}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;font-weight:700;line-height:1.2}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5%;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,5,16,0.7);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:var(--transition);
+}
+nav.scrolled{background:rgba(5,5,16,0.95);border-bottom-color:var(--border2)}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-0.02em;
+}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{
+  font-size:0.9rem;font-weight:500;color:var(--text2);
+  transition:var(--transition);position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;
+  background:var(--grad);border-radius:2px;
+  transform:scaleX(0);transition:var(--transition);
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  padding:0.5rem 1.25rem;
+  background:var(--grad);
+  border-radius:50px;
+  font-size:0.875rem;font-weight:600;
+  color:#fff;
+  transition:var(--transition);
+  box-shadow:0 0 20px #7c5cfc40;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 30px #7c5cfc60}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:var(--transition)}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:rgba(5,5,16,0.98);backdrop-filter:blur(24px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.5rem;font-weight:600;font-family:'Syne',sans-serif;color:var(--text2);transition:var(--transition)}
+.mobile-menu a:hover{color:var(--text)}
+
+/* Sections */
+section{padding:7rem 5%;position:relative}
+.section-label{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.375rem 1rem;
+  background:rgba(124,92,252,0.1);
+  border:1px solid rgba(124,92,252,0.3);
+  border-radius:50px;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;
+}
+.section-label::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%}
+.section-title{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;letter-spacing:-0.02em}
+.section-sub{font-size:1.05rem;color:var(--text2);max-width:600px;line-height:1.7}
+.text-grad{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.875rem 2rem;border-radius:50px;
+  font-weight:600;font-size:0.95rem;
+  transition:var(--transition);letter-spacing:0.01em;
+}
+.btn-primary{
+  background:var(--grad);color:#fff;
+  box-shadow:0 0 30px #7c5cfc40;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px #7c5cfc60}
+.btn-outline{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border2);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn-sm{padding:0.625rem 1.25rem;font-size:0.875rem}
+
+/* Page routing */
+.page{display:none}
+.page.active{display:block}
+
+/* ================== HERO ================== */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:5rem;position:relative;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 50% -20%,rgba(124,92,252,0.15) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 50% at 80% 50%,rgba(92,138,252,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse 40% 40% at 20% 80%,rgba(191,92,252,0.06) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at center,black 20%,transparent 80%);
+}
+.hero-content{position:relative;z-index:1;max-width:900px;margin:0 auto;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.5rem 1.25rem;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:50px;
+  font-size:0.8rem;font-weight:500;color:var(--text2);
+  margin-bottom:2rem;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-badge span{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:700;
+}
+.hero-title{
+  font-size:clamp(2.8rem,6vw,5rem);
+  letter-spacing:-0.03em;margin-bottom:1.5rem;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+.hero-sub{
+  font-size:1.15rem;color:var(--text2);max-width:600px;margin:0 auto 2.5rem;line-height:1.7;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.hero-ctas{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.hero-stats{
+  display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;
+  margin-top:5rem;padding-top:3rem;
+  border-top:1px solid var(--border);
+  animation:fadeUp 0.8s 0.4s ease both;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:0.85rem;color:var(--text3);font-weight:500;margin-top:0.25rem}
+.scroll-indicator{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:var(--text3);font-size:0.75rem;
+  animation:fadeUp 0.8s 0.6s ease both;
+}
+.scroll-line{
+  width:1px;height:40px;background:linear-gradient(var(--accent),transparent);
+  animation:scrollDown 1.5s ease-in-out infinite;
+}
+@keyframes scrollDown{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(1.3);opacity:0.5}}
+
+/* Services highlight */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.service-card{
+  padding:2rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  transition:var(--transition);
+  position:relative;overflow:hidden;
+  cursor:pointer;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad);opacity:0;
+  transition:var(--transition);
+}
+.service-card:hover{border-color:rgba(124,92,252,0.4);transform:translateY(-4px);box-shadow:var(--glow)}
+.service-card:hover::before{opacity:0.04}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:rgba(124,92,252,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.25rem;
+  transition:var(--transition);
+}
+.service-card:hover .service-icon{background:rgba(124,92,252,0.25)}
+.service-card h3{font-size:1.1rem;margin-bottom:0.5rem}
+.service-card p{font-size:0.9rem;color:var(--text2);line-height:1.6}
+.service-arrow{
+  display:inline-flex;align-items:center;gap:0.25rem;
+  font-size:0.85rem;font-weight:600;color:var(--accent);
+  margin-top:1rem;transition:var(--transition);
+}
+.service-card:hover .service-arrow{gap:0.5rem}
+
+/* How it works */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:3rem;position:relative}
+.steps::before{
+  content:'';position:absolute;top:2.5rem;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2),transparent);
+}
+.step{text-align:center;padding:1.5rem}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;
+  margin:0 auto 1.25rem;
+  box-shadow:0 0 30px #7c5cfc50;
+}
+.step h3{font-size:1.05rem;margin-bottom:0.5rem}
+.step p{font-size:0.9rem;color:var(--text2)}
+
+/* Testimonials */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.testimonial{
+  padding:2rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  transition:var(--transition);
+}
+.testimonial:hover{border-color:var(--border2);transform:translateY(-2px)}
+.stars{color:#ffc107;font-size:0.9rem;margin-bottom:1rem;letter-spacing:2px}
+.testimonial-text{font-size:0.95rem;color:var(--text2);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:0.75rem}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.875rem;flex-shrink:0;
+}
+.author-name{font-weight:600;font-size:0.9rem}
+.author-role{font-size:0.8rem;color:var(--text3)}
+
+/* Trust badges */
+.trust-bar{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2.5rem;
+  padding:3rem 5%;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.trust-item{
+  display:flex;align-items:center;gap:0.5rem;
+  color:var(--text3);font-size:0.9rem;font-weight:500;
+}
+.trust-item span:first-child{font-size:1.2rem}
+
+/* ================== SERVICES PAGE ================== */
+.filters{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{
+  padding:0.5rem 1.25rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:50px;
+  font-size:0.85rem;font-weight:500;color:var(--text2);
+  transition:var(--transition);cursor:pointer;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:rgba(124,92,252,0.15);
+  border-color:rgba(124,92,252,0.4);
+  color:var(--accent);
+}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.pricing-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r2);
+  overflow:hidden;
+  transition:var(--transition);
+  position:relative;
+  cursor:pointer;
+}
+.pricing-card:hover{border-color:rgba(124,92,252,0.4);transform:translateY(-4px);box-shadow:var(--glow)}
+.pricing-card.featured{border-color:rgba(124,92,252,0.5)}
+.featured-badge{
+  position:absolute;top:1.25rem;right:1.25rem;
+  padding:0.25rem 0.75rem;
+  background:var(--grad);
+  border-radius:50px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+}
+.card-header{
+  padding:2rem;
+  background:linear-gradient(135deg,rgba(124,92,252,0.08),rgba(92,138,252,0.05));
+  border-bottom:1px solid var(--border);
+}
+.card-icon{font-size:2.5rem;margin-bottom:1rem}
+.card-header h3{font-size:1.2rem;margin-bottom:0.25rem}
+.card-header p{font-size:0.85rem;color:var(--text2)}
+.card-body{padding:2rem}
+.price{
+  display:flex;align-items:baseline;gap:0.25rem;margin-bottom:1.5rem;
+}
+.price-from{font-size:0.8rem;color:var(--text3)}
+.price-amount{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.price-period{font-size:0.8rem;color:var(--text3)}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:0.625rem;margin-bottom:1.5rem}
+.feature-list li{
+  display:flex;align-items:center;gap:0.625rem;
+  font-size:0.875rem;color:var(--text2);
+}
+.feature-list li::before{
+  content:'✓';
+  display:flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(0,229,255,0.15);
+  color:var(--neon);font-size:0.65rem;font-weight:700;flex-shrink:0;
+}
+.order-btn{
+  width:100%;padding:0.875rem;
+  background:var(--grad);
+  border-radius:var(--r);
+  font-weight:600;font-size:0.9rem;color:#fff;
+  transition:var(--transition);text-align:center;display:block;
+  box-shadow:0 0 20px #7c5cfc30;
+}
+.order-btn:hover{box-shadow:0 0 40px #7c5cfc60;transform:translateY(-1px)}
+
+/* ================== DETAIL PAGE ================== */
+.service-detail-hero{
+  padding:9rem 5% 5rem;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(124,92,252,0.12) 0%,transparent 60%);
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  color:var(--text3);font-size:0.875rem;font-weight:500;
+  margin-bottom:2rem;
+  cursor:pointer;transition:var(--transition);
+}
+.back-btn:hover{color:var(--text)}
+.detail-header{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:start;max-width:900px}
+.detail-title{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1rem;letter-spacing:-0.02em}
+.detail-desc{font-size:1.05rem;color:var(--text2);line-height:1.7;max-width:600px}
+.detail-price-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:2rem;min-width:260px;
+  position:sticky;top:100px;
+  box-shadow:var(--glow2);
+}
+.tiers{display:flex;gap:0.5rem;margin-bottom:1.5rem}
+.tier-btn{
+  flex:1;padding:0.5rem;
+  background:transparent;border:1px solid var(--border);
+  border-radius:var(--r);
+  font-size:0.8rem;font-weight:600;color:var(--text2);
+  transition:var(--transition);cursor:pointer;
+}
+.tier-btn.active{background:var(--grad);color:#fff;border-color:transparent}
+.tier-price{
+  font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin:1rem 0 0.25rem;
+}
+.tier-desc{font-size:0.85rem;color:var(--text2);margin-bottom:1.5rem}
+.included-section{padding:5rem 5%}
+.included-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.include-item{
+  padding:1.25rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  font-size:0.9rem;color:var(--text2);
+  display:flex;align-items:center;gap:0.75rem;
+}
+.include-icon{font-size:1.25rem}
+
+/* ================== ABOUT PAGE ================== */
+.about-hero{
+  padding:9rem 5% 5rem;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(191,92,252,0.12) 0%,transparent 60%);
+  text-align:center;
+}
+.about-story{
+  max-width:800px;margin:0 auto;
+  padding:5rem 5%;
+}
+.about-story p{font-size:1.05rem;color:var(--text2);line-height:1.8;margin-bottom:1.5rem}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;padding:0 5% 5rem}
+.value-card{
+  padding:2rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);
+  transition:var(--transition);
+}
+.value-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.value-icon{font-size:2rem;margin-bottom:1rem}
+.value-card h3{font-size:1rem;margin-bottom:0.5rem}
+.value-card p{font-size:0.875rem;color:var(--text2);line-height:1.6}
+.team-section{padding:5rem 5%;text-align:center}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem}
+.team-card{text-align:center;padding:2rem 1rem}
+.team-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  margin:0 auto 1rem;
+}
+.team-name{font-weight:700;font-size:1rem;margin-bottom:0.25rem}
+.team-role{font-size:0.85rem;color:var(--text3)}
+
+/* ================== CONTACT PAGE ================== */
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:5rem;padding:9rem 5% 5rem;align-items:start;
+}
+.contact-info h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;letter-spacing:-0.02em}
+.contact-info p{font-size:1rem;color:var(--text2);margin-bottom:2.5rem;line-height:1.7}
+.contact-methods{display:flex;flex-direction:column;gap:1.25rem}
+.contact-method{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.25rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  transition:var(--transition);text-decoration:none;
+}
+.contact-method:hover{border-color:rgba(124,92,252,0.4);transform:translateX(4px)}
+.contact-method-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(124,92,252,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;flex-shrink:0;
+}
+.contact-method-text{flex:1}
+.contact-method-label{font-size:0.75rem;color:var(--text3);margin-bottom:0.2rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.contact-method-value{font-size:0.9rem;font-weight:500}
+.contact-form{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:2.5rem;
+}
+.form-title{font-size:1.3rem;margin-bottom:2rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:0.85rem;font-weight:500;color:var(--text2);margin-bottom:0.5rem}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:0.875rem 1.125rem;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);
+  color:var(--text);font-family:inherit;font-size:0.9rem;
+  transition:var(--transition);outline:none;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:rgba(124,92,252,0.5);
+  box-shadow:0 0 0 3px rgba(124,92,252,0.1);
+}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{
+  width:100%;padding:1rem;
+  background:var(--grad);
+  border-radius:var(--r);
+  font-weight:700;font-size:0.95rem;color:#fff;
+  transition:var(--transition);
+  box-shadow:0 0 30px #7c5cfc40;
+}
+.form-submit:hover{box-shadow:0 0 50px #7c5cfc60;transform:translateY(-2px)}
+.social-links{display:flex;gap:0.75rem;margin-top:2rem}
+.social-link{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transition:var(--transition);
+}
+.social-link:hover{border-color:rgba(124,92,252,0.5);background:rgba(124,92,252,0.1);transform:translateY(-2px)}
+
+/* ================== CART PAGE ================== */
+.cart-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;padding:9rem 5% 5rem;align-items:start}
+.cart-items{display:flex;flex-direction:column;gap:1rem}
+.cart-item{
+  display:flex;align-items:center;gap:1.25rem;
+  padding:1.5rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);
+  transition:var(--transition);
+}
+.cart-item:hover{border-color:var(--border2)}
+.cart-item-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(124,92,252,0.15);
+  display:flex;align-items:center;justify-content:center;font-size:1.75rem;flex-shrink:0;
+}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:1rem;margin-bottom:0.25rem}
+.cart-item-info span{font-size:0.85rem;color:var(--text3)}
+.cart-item-price{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.remove-btn{
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(255,80,80,0.1);border:none;
+  color:#ff5050;font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);flex-shrink:0;
+}
+.remove-btn:hover{background:rgba(255,80,80,0.2)}
+.order-summary{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:2rem;
+  position:sticky;top:100px;
+}
+.order-summary h3{font-size:1.2rem;margin-bottom:1.5rem}
+.summary-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.75rem 0;border-bottom:1px solid var(--border);
+  font-size:0.9rem;
+}
+.summary-row:last-of-type{border-bottom:none}
+.summary-row.total{
+  font-weight:700;font-size:1rem;
+  padding-top:1rem;margin-top:0.5rem;border-top:2px solid var(--border2);
+}
+.summary-row.total .amount{
+  font-family:'Syne',sans-serif;font-size:1.3rem;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.custom-request{
+  margin-top:1.5rem;padding:1.25rem;
+  background:rgba(124,92,252,0.08);border:1px dashed rgba(124,92,252,0.3);
+  border-radius:var(--r);
+  font-size:0.875rem;color:var(--text2);text-align:center;cursor:pointer;
+  transition:var(--transition);
+}
+.custom-request:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ================== DASHBOARD ================== */
+.dashboard-preview{
+  padding:5rem 5%;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+}
+.dashboard-frame{
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:var(--r2);
+  overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,0.5),var(--glow2);
+  margin-top:3rem;
+}
+.dashboard-topbar{
+  padding:1rem 1.5rem;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.dash-dots{display:flex;gap:6px}
+.dash-dot{width:12px;height:12px;border-radius:50%;opacity:0.8}
+.dash-dot:nth-child(1){background:#ff5f57}
+.dash-dot:nth-child(2){background:#febc2e}
+.dash-dot:nth-child(3){background:#28c840}
+.dashboard-body{display:grid;grid-template-columns:220px 1fr;min-height:400px}
+.dash-sidebar{
+  padding:1.5rem;
+  background:rgba(0,0,0,0.2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:0.5rem;
+}
+.dash-nav-item{
+  padding:0.625rem 0.875rem;
+  border-radius:var(--r);
+  font-size:0.85rem;font-weight:500;color:var(--text2);
+  display:flex;align-items:center;gap:0.625rem;
+  cursor:pointer;transition:var(--transition);
+}
+.dash-nav-item:hover{background:rgba(255,255,255,0.05);color:var(--text)}
+.dash-nav-item.active{background:rgba(124,92,252,0.15);color:var(--accent)}
+.dash-main{padding:2rem}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.dash-stat{
+  padding:1.25rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+}
+.dash-stat-label{font-size:0.75rem;color:var(--text3);margin-bottom:0.5rem;font-weight:500}
+.dash-stat-value{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700}
+.dash-stat-change{font-size:0.75rem;color:#00c77a;margin-top:0.25rem}
+.dash-chart{
+  height:160px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.25rem;
+  display:flex;align-items:flex-end;gap:8px;
+}
+.bar{
+  flex:1;border-radius:4px 4px 0 0;
+  background:var(--grad);opacity:0.7;transition:var(--transition);cursor:pointer;
+}
+.bar:hover{opacity:1}
+
+/* ================== FAQ ================== */
+.faq-section{padding:7rem 5%;max-width:800px;margin:0 auto}
+.faq-item{
+  border-bottom:1px solid var(--border);
+  padding:1.5rem 0;cursor:pointer;
+}
+.faq-question{
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:600;font-size:1rem;
+  transition:var(--transition);
+}
+.faq-question:hover{color:var(--accent)}
+.faq-toggle{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(124,92,252,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;color:var(--accent);
+  transition:var(--transition);flex-shrink:0;
+}
+.faq-answer{
+  overflow:hidden;max-height:0;
+  font-size:0.95rem;color:var(--text2);line-height:1.7;
+  transition:max-height 0.4s ease;
+}
+.faq-item.open .faq-answer{max-height:200px;padding-top:0.75rem}
+.faq-item.open .faq-toggle{transform:rotate(45deg);background:rgba(124,92,252,0.25)}
+
+/* ================== CTA SECTION ================== */
+.cta-section{
+  padding:7rem 5%;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(124,92,252,0.12) 0%,transparent 60%);
+}
+.cta-box{
+  position:relative;z-index:1;
+  max-width:700px;margin:0 auto;
+  padding:4rem 3rem;
+  background:var(--surface);
+  border:1px solid rgba(124,92,252,0.3);
+  border-radius:var(--r2);
+  box-shadow:var(--glow);
+}
+.cta-box h2{font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;letter-spacing:-0.02em}
+.cta-box p{font-size:1rem;color:var(--text2);margin-bottom:2rem;line-height:1.7}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.urgency{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.375rem 1rem;
+  background:rgba(255,80,80,0.1);border:1px solid rgba(255,80,80,0.2);
+  border-radius:50px;font-size:0.8rem;font-weight:600;color:#ff8080;
+  margin-bottom:1.5rem;
+}
+.urgency::before{content:'';width:8px;height:8px;background:#ff5050;border-radius:50%;animation:pulse 1.5s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+
+/* WhatsApp floating */
+.whatsapp-btn{
+  position:fixed;bottom:2rem;right:2rem;z-index:900;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.75rem;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:var(--transition);cursor:pointer;
+}
+.whatsapp-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.6)}
+
+/* Footer */
+footer{
+  padding:5rem 5% 3rem;
+  border-top:1px solid var(--border);
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr repeat(3,1fr);
+  gap:3rem;margin-bottom:4rem;
+}
+.footer-brand .nav-logo{font-size:1.75rem;display:inline-block;margin-bottom:1rem}
+.footer-brand p{font-size:0.9rem;color:var(--text3);line-height:1.7;max-width:280px}
+.footer-col h4{font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text2);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:0.625rem}
+.footer-links a{font-size:0.875rem;color:var(--text3);transition:var(--transition)}
+.footer-links a:hover{color:var(--text)}
+.newsletter{display:flex;gap:0.5rem;margin-top:1.5rem}
+.newsletter input{
+  flex:1;padding:0.625rem 1rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--text);font-family:inherit;font-size:0.875rem;outline:none;
+}
+.newsletter input:focus{border-color:rgba(124,92,252,0.5)}
+.newsletter button{
+  padding:0.625rem 1.25rem;
+  background:var(--grad);border-radius:var(--r);
+  font-size:0.875rem;font-weight:600;color:#fff;
+  white-space:nowrap;
+}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:2rem;border-top:1px solid var(--border);
+  font-size:0.8rem;color:var(--text3);flex-wrap:wrap;gap:1rem;
+}
+
+/* Calculator */
+.calc-section{padding:5rem 5%;background:var(--bg2)}
+.calculator{
+  max-width:800px;margin:3rem auto 0;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);
+  overflow:hidden;
+}
+.calc-header{padding:2rem;border-bottom:1px solid var(--border)}
+.calc-body{padding:2rem;display:grid;gap:1.5rem}
+.calc-option{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r);
+  cursor:pointer;transition:var(--transition);
+}
+.calc-option:hover,.calc-option.selected{border-color:rgba(124,92,252,0.4);background:rgba(124,92,252,0.05)}
+.calc-option-left{display:flex;align-items:center;gap:1rem}
+.calc-radio{
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);flex-shrink:0;
+}
+.calc-option.selected .calc-radio{border-color:var(--accent)}
+.calc-radio-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  transform:scale(0);transition:var(--transition);
+}
+.calc-option.selected .calc-radio-dot{transform:scale(1)}
+.calc-option-name{font-weight:600;font-size:0.95rem}
+.calc-option-desc{font-size:0.8rem;color:var(--text3);margin-top:0.2rem}
+.calc-option-price{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  white-space:nowrap;
+}
+.calc-total{
+  padding:2rem;
+  background:rgba(124,92,252,0.08);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.calc-total-label{font-size:0.9rem;color:var(--text2)}
+.calc-total-amount{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.fade-in{animation:fadeUp 0.7s ease both}
+.fade-in-1{animation-delay:0.1s}
+.fade-in-2{animation-delay:0.2s}
+.fade-in-3{animation-delay:0.3s}
+.fade-in-4{animation-delay:0.4s}
+.fade-in-5{animation-delay:0.5s}
+
+/* Responsive */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .detail-header{grid-template-columns:1fr}
+  .detail-price-box{position:relative;top:0;min-width:unset}
+  .contact-layout{grid-template-columns:1fr}
+  .cart-layout{grid-template-columns:1fr}
+  .dashboard-body{grid-template-columns:1fr}
+  .dash-sidebar{display:none}
+  .dash-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  section{padding:5rem 5%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:2rem}
+  .steps::before{display:none}
+  .cta-box{padding:2.5rem 1.5rem}
+}
+@media(max-width:480px){
+  .dash-stats{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+}
+
+/* Notification toast */
+.toast{
+  position:fixed;bottom:7rem;right:2rem;z-index:1001;
+  padding:1rem 1.5rem;
+  background:var(--surface);border:1px solid rgba(0,229,255,0.3);
+  border-radius:var(--r);
+  font-size:0.875rem;font-weight:500;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  transform:translateY(100px);opacity:0;
+  transition:var(--transition);pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">Ayekiu</a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('services')">Services</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+    <a class="nav-cta btn-primary btn btn-sm" href="#" onclick="showPage('contact')">Get Started</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#" onclick="showPage('about');toggleMenu()">About</a>
+  <a href="#" onclick="showPage('contact');toggleMenu()">Contact</a>
+  <a class="btn btn-primary" href="#" onclick="showPage('contact');toggleMenu()">Get Started →</a>
+</div>
+
+<!-- =================== HOME PAGE =================== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section id="home" style="text-align:center;padding-top:0">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content" style="padding-top:9rem;padding-bottom:5rem">
+      <div class="hero-badge">
+        <span>✦ New</span> AI-powered services now available
+      </div>
+      <h1 class="hero-title">
+        Scale Your Business with<br><span class="text-grad">Smart Digital Solutions</span>
+      </h1>
+      <p class="hero-sub">From brand identity to full automation — Ayekiu delivers premium digital services that transform startups and small businesses into powerful brands.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#" onclick="showPage('services')">Explore Services →</a>
+        <a class="btn btn-outline" href="#" onclick="showPage('contact')">Book a Free Call</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Clients Served</div></div>
+        <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+        <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Services Delivered</div></div>
+        <div class="stat"><div class="stat-num">3×</div><div class="stat-label">Avg Growth Rate</div></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="trust-item"><span>🔒</span> Secure Payments</div>
+    <div class="trust-item"><span>⚡</span> Fast Delivery</div>
+    <div class="trust-item"><span>🌍</span> Global Clients</div>
+    <div class="trust-item"><span>🎯</span> Results Guaranteed</div>
+    <div class="trust-item"><span>💬</span> 24/7 Support</div>
+    <div class="trust-item"><span>🔄</span> Unlimited Revisions</div>
+  </div>
+
+  <!-- Services Highlights -->
+  <section>
+    <div class="text-center" style="margin-bottom:1rem">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Everything Your Business <span class="text-grad">Needs to Grow</span></h2>
+      <p class="section-sub">A complete suite of digital services designed for modern businesses ready to scale.</p>
+    </div>
+    <div class="services-grid" style="margin-top:3rem">
+      <div class="service-card fade-in" onclick="showServiceDetail('branding')">
+        <div class="service-icon">🎨</div>
+        <h3>Brand Identity</h3>
+        <p>Logo, visual identity, brand guidelines — everything you need to stand out in your market.</p>
+        <div class="service-arrow">View Package →</div>
+      </div>
+      <div class="service-card fade-in fade-in-1" onclick="showServiceDetail('social')">
+        <div class="service-icon">📱</div>
+        <h3>Social Media Management</h3>
+        <p>Content creation, scheduling, engagement, and growth strategy across all major platforms.</p>
+        <div class="service-arrow">View Package →</div>
+      </div>
+      <div class="service-card fade-in fade-in-2" onclick="showServiceDetail('web')">
+        <div class="service-icon">🌐</div>
+        <h3>Website Development</h3>
+        <p>Beautiful, fast, and conversion-optimized websites built with modern frameworks.</p>
+        <div class="service-arrow">View Package →</div>
+      </div>
+      <div class="service-card fade-in fade-in-3" onclick="showServiceDetail('automation')">
+        <div class="service-icon">⚡</div>
+        <h3>Business Automation</h3>
+        <p>Automate repetitive tasks, workflows, and customer interactions to save time and scale faster.</p>
+        <div class="service-arrow">View Package →</div>
+      </div>
+      <div class="service-card fade-in fade-in-4" onclick="showServiceDetail('seo')">
+        <div class="service-icon">📈</div>
+        <h3>Digital Marketing & SEO</h3>
+        <p>Data-driven campaigns, SEO strategies, and paid ads that deliver measurable results.</p>
+        <div class="service-arrow">View Package →</div>
+      </div>
+      <div class="service-card fade-in fade-in-5" onclick="showServiceDetail('ecommerce')">
+        <div class="service-icon">🛒</div>
+        <h3>E-Commerce Solutions</h3>
+        <p>Full online store setup, payment integration, and optimization for maximum conversions.</p>
+        <div class="service-arrow">View Package →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section style="background:var(--bg2)">
+    <div class="text-center">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">How <span class="text-grad">Ayekiu</span> Works</h2>
+      <p class="section-sub">A streamlined process from first contact to delivery — built for results.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Discover</h3>
+        <p>We learn about your business goals, target audience, and current challenges in a free discovery call.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Strategize</h3>
+        <p>Our team builds a tailored digital strategy with clear milestones, timelines, and KPIs.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Execute</h3>
+        <p>We execute with precision — delivering top-quality work with regular updates and checkpoints.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Scale</h3>
+        <p>We measure results, optimize continuously, and help you scale to the next level.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator Preview -->
+  <section class="calc-section">
+    <div class="text-center">
+      <div class="section-label">Service Configurator</div>
+      <h2 class="section-title">Build Your <span class="text-grad">Custom Package</span></h2>
+      <p class="section-sub">Select what your business needs and get an instant price estimate.</p>
+    </div>
+    <div class="calculator">
+      <div class="calc-header">
+        <h3 style="font-size:1.1rem">Configure Your Package</h3>
+        <p style="font-size:0.85rem;color:var(--text3);margin-top:0.25rem">Select all services you need</p>
+      </div>
+      <div class="calc-body" id="calcOptions">
+        <div class="calc-option" data-price="299" onclick="toggleCalc(this)">
+          <div class="calc-option-left">
+            <div class="calc-radio"><div class="calc-radio-dot"></div></div>
+            <div><div class="calc-option-name">Brand Identity</div><div class="calc-option-desc">Logo + visual identity</div></div>
+          </div>
+        </div>
+        <div class="calc-option" data-price="199" onclick="toggleCalc(this)">
+          <div class="calc-option-left">
+            <div class="calc-radio"><div class="calc-radio-dot"></div></div>
+            <div><div class="calc-option-name">Social Media Management</div><div class="calc-option-desc">Monthly management / mo</div></div>
+          </div>
+        </div>
+        <div class="calc-option" data-price="799" onclick="toggleCalc(this)">
+          <div class="calc-option-left">
+            <div class="calc-radio"><div class="calc-radio-dot"></div></div>
+            <div><div class="calc-option-name">Website Development</div><div class="calc-option-desc">Full custom website</div></div>
+          </div>
+        </div>
+        <div class="calc-option" data-price="149" onclick="toggleCalc(this)">
+          <div class="calc-option-left">
+            <div class="calc-radio"><div class="calc-radio-dot"></div></div>
+            <div><div class="calc-option-name">Business Automation</div><div class="calc-option-desc">Workflow setup</div></div>
+          </div>
+        </div>
+        <div class="calc-option" data-price="249" onclick="toggleCalc(this)">
+          <div class="calc-option-left">
+            <div class="calc-radio"><div class="calc-radio-dot"></div></div>
+            <div><div class="calc-option-name">SEO & Digital Marketing</div><div class="calc-option-desc">Monthly campaign / mo</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-total">
+        <div>
+          <div class="calc-total-label">Estimated Total</div>
+          <div class="calc-total-amount" id="calcTotal" style="font-size:1.2rem">Select services above</div>
+        </div>
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Get Custom Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="text-center">
+      <div class="section-label">Client Love</div>
+      <h2 class="section-title">Trusted by <span class="text-grad">Growing Businesses</span></h2>
+      <p class="section-sub">Don't take our word for it — hear from clients who've scaled with Ayekiu.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Ayekiu completely transformed our brand presence. Within 3 months, our social media following grew by 400% and we were closing deals we never could before."</p>
+        <div class="testimonial-author">
+          <div class="avatar">SM</div>
+          <div><div class="author-name">Sarah Mitchell</div><div class="author-role">CEO, TechFlow Startup</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The website they built for us is absolutely stunning and converts 3× better than our old one. The team is professional, responsive, and delivers on time."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:var(--grad3)">JR</div>
+          <div><div class="author-name">James Rodriguez</div><div class="author-role">Founder, EcoMerchant</div></div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The automation setup saved us 20+ hours per week. Our customer onboarding is now seamless and our team can focus on what really matters — growth."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#00e5ff,#5c8afc)">AK</div>
+          <div><div class="author-name">Amara Kone</div><div class="author-role">Operations Director, Nexus Co</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Preview -->
+  <div class="dashboard-preview">
+    <div class="text-center">
+      <div class="section-label">Client Portal</div>
+      <h2 class="section-title">Track Everything in Your <span class="text-grad">Dashboard</span></h2>
+      <p class="section-sub">Every client gets access to a dedicated portal to track progress, view reports, and communicate with the team.</p>
+    </div>
+    <div class="dashboard-frame">
+      <div class="dashboard-topbar">
+        <div class="dash-dots">
+          <div class="dash-dot"></div><div class="dash-dot"></div><div class="dash-dot"></div>
+        </div>
+        <span style="font-size:0.8rem;color:var(--text3)">portal.ayekiu.com</span>
+        <span style="font-size:0.75rem;color:var(--text3)">🔒 Secure</span>
+      </div>
+      <div class="dashboard-body">
+        <div class="dash-sidebar">
+          <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);padding:0.625rem 0.875rem;margin-bottom:0.25rem">Navigation</div>
+          <div class="dash-nav-item active">📊 Overview</div>
+          <div class="dash-nav-item">📁 Projects</div>
+          <div class="dash-nav-item">📈 Analytics</div>
+          <div class="dash-nav-item">💬 Messages</div>
+          <div class="dash-nav-item">📄 Invoices</div>
+          <div class="dash-nav-item">⚙️ Settings</div>
+        </div>
+        <div class="dash-main">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem">Good morning, Alex 👋</div>
+              <div style="font-size:0.8rem;color:var(--text3);margin-top:0.25rem">Here's your business at a glance</div>
+            </div>
+            <div class="btn btn-primary btn-sm" style="font-size:0.75rem;padding:0.5rem 1rem">+ New Request</div>
+          </div>
+          <div class="dash-stats">
+            <div class="dash-stat">
+              <div class="dash-stat-label">Active Projects</div>
+              <div class="dash-stat-value">3</div>
+              <div class="dash-stat-change">↑ 1 this month</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-label">Reach (30d)</div>
+              <div class="dash-stat-value">48.2K</div>
+              <div class="dash-stat-change">↑ 23% growth</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-label">Conversions</div>
+              <div class="dash-stat-value">312</div>
+              <div class="dash-stat-change">↑ 15% vs last month</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-label">Hours Saved</div>
+              <div class="dash-stat-value">84h</div>
+              <div class="dash-stat-change">Via automation</div>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text3);margin-bottom:0.75rem">Monthly Performance</div>
+          <div class="dash-chart">
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:45%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:65%"></div>
+            <div class="bar" style="height:85%"></div>
+            <div class="bar" style="height:75%"></div>
+            <div class="bar" style="height:90%;opacity:1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="text-center">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Common <span class="text-grad">Questions</span></h2>
+    </div>
+    <div style="margin-top:2.5rem">
+      <div class="faq-item open" onclick="toggleFaq(this)">
+        <div class="faq-question">How long does a typical project take? <div class="faq-toggle">+</div></div>
+        <div class="faq-answer">Project timelines vary by scope. Brand identity takes 5–7 business days, websites take 2–4 weeks, and social media management is ongoing. We always provide a clear timeline upfront.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Do you offer revisions? <div class="faq-toggle">+</div></div>
+        <div class="faq-answer">Yes — all packages include unlimited revisions until you're 100% satisfied. Your approval matters more than our timeline.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Can I customize a package? <div class="faq-toggle">+</div></div>
+        <div class="faq-answer">Absolutely. Every business is unique. Book a free discovery call and we'll build a custom package tailored to your exact needs and budget.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">What payment methods do you accept? <div class="faq-toggle">+</div></div>
+        <div class="faq-answer">We accept credit/debit cards, PayPal, bank transfers, and crypto. We also offer flexible payment plans for larger projects.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">Will I have a dedicated point of contact? <div class="faq-toggle">+</div></div>
+        <div class="faq-answer">Yes. Every client is assigned a dedicated project manager who will be your single point of contact throughout the project and beyond.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-box">
+      <div class="urgency">🔴 Only 5 spots available this month</div>
+      <h2>Ready to <span class="text-grad">Transform</span> Your Business?</h2>
+      <p>Join 200+ entrepreneurs who've already scaled their business with Ayekiu. Book your free strategy call today — no commitment required.</p>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Book Free Strategy Call →</a>
+        <a class="btn btn-outline" href="#" onclick="showPage('services')">Browse Services</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== SERVICES PAGE =================== -->
+<div id="page-services" class="page">
+  <section style="padding-top:9rem">
+    <div class="section-label">All Services</div>
+    <h2 class="section-title">Premium Digital <span class="text-grad">Services</span></h2>
+    <p class="section-sub">Handcrafted digital services for entrepreneurs and businesses ready to stand out.</p>
+    <div class="filters" style="margin-top:2rem">
+      <button class="filter-btn active" onclick="filterServices('all',this)">All Services</button>
+      <button class="filter-btn" onclick="filterServices('branding',this)">Branding</button>
+      <button class="filter-btn" onclick="filterServices('marketing',this)">Marketing</button>
+      <button class="filter-btn" onclick="filterServices('web',this)">Web Development</button>
+      <button class="filter-btn" onclick="filterServices('automation',this)">Automation</button>
+    </div>
+    <div class="pricing-grid" id="servicesGrid">
+      <div class="pricing-card" data-cat="branding" onclick="showServiceDetail('branding')">
+        <div class="card-header">
+          <div class="card-icon">🎨</div>
+          <h3>Brand Identity Package</h3>
+          <p>Complete visual brand system</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Logo design (3 concepts)</li>
+            <li>Color palette & typography</li>
+            <li>Brand guidelines PDF</li>
+            <li>Business card design</li>
+            <li>Social media kit</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card featured" data-cat="marketing" onclick="showServiceDetail('social')">
+        <div class="featured-badge">Most Popular</div>
+        <div class="card-header">
+          <div class="card-icon">📱</div>
+          <h3>Social Media Growth</h3>
+          <p>Monthly content & management</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>12 posts per month</li>
+            <li>Story creation & management</li>
+            <li>Community engagement</li>
+            <li>Analytics reporting</li>
+            <li>Hashtag strategy</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card" data-cat="web" onclick="showServiceDetail('web')">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <h3>Website Development</h3>
+          <p>Custom, conversion-focused websites</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Custom design + development</li>
+            <li>Mobile responsive</li>
+            <li>SEO optimized</li>
+            <li>Contact forms & CMS</li>
+            <li>3 months support</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card" data-cat="automation" onclick="showServiceDetail('automation')">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <h3>Business Automation</h3>
+          <p>Save time, scale faster</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>CRM automation setup</li>
+            <li>Email sequence automation</li>
+            <li>Lead capture workflows</li>
+            <li>Zapier / Make integration</li>
+            <li>2 weeks of support</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card" data-cat="marketing" onclick="showServiceDetail('seo')">
+        <div class="card-header">
+          <div class="card-icon">📈</div>
+          <h3>SEO & Content Marketing</h3>
+          <p>Organic growth engine</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Full SEO audit</li>
+            <li>Keyword strategy</li>
+            <li>4 blog articles/month</li>
+            <li>On-page optimization</li>
+            <li>Monthly rank report</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card" data-cat="web" onclick="showServiceDetail('ecommerce')">
+        <div class="card-header">
+          <div class="card-icon">🛒</div>
+          <h3>E-Commerce Setup</h3>
+          <p>Full online store solution</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Shopify / WooCommerce setup</li>
+            <li>Product catalog setup</li>
+            <li>Payment gateway integration</li>
+            <li>Conversion optimization</li>
+            <li>Launch support</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card" data-cat="branding">
+        <div class="card-header">
+          <div class="card-icon">📧</div>
+          <h3>Email Marketing Setup</h3>
+          <p>Automated email sequences</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Email platform setup</li>
+            <li>Welcome sequence (5 emails)</li>
+            <li>Lead magnet creation</li>
+            <li>List segmentation</li>
+            <li>A/B testing setup</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+      <div class="pricing-card" data-cat="automation">
+        <div class="card-header">
+          <div class="card-icon">🤖</div>
+          <h3>AI Chatbot Integration</h3>
+          <p>24/7 intelligent customer support</p>
+        </div>
+        <div class="card-body">
+          <ul class="feature-list">
+            <li>Custom AI chatbot</li>
+            <li>Website + WhatsApp integration</li>
+            <li>Lead qualification bot</li>
+            <li>FAQ automation</li>
+            <li>Analytics dashboard</li>
+          </ul>
+          <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" style="padding:5rem 5%">
+    <div class="cta-bg"></div>
+    <div class="cta-box">
+      <h2>Need a <span class="text-grad">Custom Package?</span></h2>
+      <p>We specialize in tailored solutions. Tell us your goals and we'll design the perfect package for your budget.</p>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Request Custom Quote →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== SERVICE DETAIL PAGE =================== -->
+<div id="page-detail" class="page">
+  <div class="service-detail-hero">
+    <div class="back-btn" onclick="showPage('services')">← Back to Services</div>
+    <div class="detail-header" id="detailHeader">
+      <!-- Filled dynamically -->
+    </div>
+  </div>
+  <section class="included-section">
+    <div class="section-label">What's Included</div>
+    <h2 class="section-title" id="detailIncludedTitle">Everything You Need</h2>
+    <div class="included-grid" id="detailIncludes">
+      <!-- Filled dynamically -->
+    </div>
+  </section>
+  <section style="padding:0 5% 5rem">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Got Questions?</h2>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">How long until I see results? <div class="faq-toggle">+</div></div>
+      <div class="faq-answer">Results depend on the service. For branding and websites, you'll have deliverables within 1–4 weeks. For marketing, expect meaningful traction within 60–90 days.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">Can I upgrade my plan later? <div class="faq-toggle">+</div></div>
+      <div class="faq-answer">Absolutely. You can upgrade at any time and we'll pro-rate the difference. Many clients start Basic and scale to Premium as they grow.</div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== ABOUT PAGE =================== -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-label">Our Story</div>
+    <h1 class="section-title" style="font-size:clamp(2.5rem,5vw,4rem)">Built for <span class="text-grad">Builders</span></h1>
+    <p class="section-sub" style="margin:1rem auto 0">We started Ayekiu because we believed premium digital services shouldn't be exclusive to enterprise budgets.</p>
+  </div>
+
+  <div class="about-story">
+    <p>Ayekiu was founded with a single conviction: <strong style="color:var(--text)">every ambitious business deserves world-class digital support</strong> — regardless of size or budget.</p>
+    <p>What began as a freelance branding studio quickly grew into a full-service digital agency, powered by a global team of designers, developers, strategists, and automation specialists who share one obsession: results.</p>
+    <p>Today, Ayekiu serves 200+ clients across 30+ countries, from solo entrepreneurs launching their first brand to fast-growing startups scaling their digital presence. Every project is treated like our own business — with care, creativity, and commitment to outcomes.</p>
+    <p>We're not just a service provider. We're your digital growth partner — invested in your success for the long term.</p>
+  </div>
+
+  <div style="padding:0 5% 2rem;text-align:center">
+    <div class="section-label">Our Values</div>
+    <h2 class="section-title">What We Stand For</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🎯</div>
+      <h3>Results Over Promises</h3>
+      <p>We're obsessed with measurable outcomes. Every decision is made in service of your growth metrics.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">✨</div>
+      <h3>Premium Quality</h3>
+      <p>We don't do mediocre. Every deliverable is crafted to the highest standard, no exceptions.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h3>True Partnership</h3>
+      <p>Your success is our success. We work as an extension of your team, not just a vendor.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🚀</div>
+      <h3>Innovation First</h3>
+      <p>We stay ahead of the curve, continuously integrating the latest tools and strategies for our clients.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💡</div>
+      <h3>Radical Transparency</h3>
+      <p>No hidden fees, no vague promises. We communicate clearly and honestly at every stage.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌍</div>
+      <h3>Global Perspective</h3>
+      <p>With clients across 30+ countries, we bring a diverse, international mindset to every project.</p>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-label">The Team</div>
+    <h2 class="section-title">The People Behind <span class="text-grad">Ayekiu</span></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">AK</div>
+        <div class="team-name">Adam K.</div>
+        <div class="team-role">Founder & Strategy</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--grad3)">SL</div>
+        <div class="team-name">Sofia L.</div>
+        <div class="team-role">Lead Designer</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#00e5ff,#5c8afc)">MR</div>
+        <div class="team-name">Marco R.</div>
+        <div class="team-role">Head of Development</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#ffd700,#ff8c00)">JW</div>
+        <div class="team-name">Jasmine W.</div>
+        <div class="team-role">Marketing Director</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section" style="padding:5rem 5%">
+    <div class="cta-bg"></div>
+    <div class="cta-box">
+      <h2>Let's Build Something <span class="text-grad">Great Together</span></h2>
+      <p>Whether you're just starting or ready to scale — we're here for it. Let's talk about your goals.</p>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Start a Conversation →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== CONTACT PAGE =================== -->
+<div id="page-contact" class="page">
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="section-label">Get in Touch</div>
+      <h2>Let's Talk About<br><span class="text-grad">Your Business</span></h2>
+      <p>Ready to scale? Have questions? We typically respond within a few hours. Book a free strategy call or drop us a message below.</p>
+      <div class="contact-methods">
+        <a class="contact-method" href="/cdn-cgi/l/email-protection#bcd4d9d0d0d3fcddc5d9d7d5c992dfd3d1">
+          <div class="contact-method-icon">📧</div>
+          <div class="contact-method-text">
+            <div class="contact-method-label">Email</div>
+            <div class="contact-method-value"><span class="__cf_email__" data-cfemail="d4bcb1b8b8bb94b5adb1bfbda1fab7bbb9">[email&#160;protected]</span></div>
+          </div>
+        </a>
+        <a class="contact-method" href="https://wa.me/212688907147" target="_blank">
+          <div class="contact-method-icon">💬</div>
+          <div class="contact-method-text">
+            <div class="contact-method-label">WhatsApp</div>
+            <div class="contact-method-value">+212 688 907 147</div>
+          </div>
+        </a>
+        <a class="contact-method" href="#">
+          <div class="contact-method-icon">📞</div>
+          <div class="contact-method-text">
+            <div class="contact-method-label">Book a Call</div>
+            <div class="contact-method-value">Free 30-min strategy session</div>
+          </div>
+        </a>
+      </div>
+      <div class="social-links" style="margin-top:2rem">
+        <a class="social-link" href="https://www.instagram.com/ayekiu.ai/" target="_blank" title="Instagram">📸</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 class="form-title">Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Alex">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Johnson">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="alex@business.com">
+      </div>
+      <div class="form-group">
+        <label>Business Type</label>
+        <select>
+          <option value="">Select your business type</option>
+          <option>Startup</option>
+          <option>Freelancer / Solo</option>
+          <option>Small Business</option>
+          <option>E-Commerce</option>
+          <option>Agency</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Service You're Interested In</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Brand Identity</option>
+          <option>Social Media Management</option>
+          <option>Website Development</option>
+          <option>Business Automation</option>
+          <option>SEO & Marketing</option>
+          <option>E-Commerce Setup</option>
+          <option>Custom Package</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Goals</label>
+        <textarea placeholder="What are you trying to achieve? What challenges are you facing? Budget range?"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== CART PAGE =================== -->
+<div id="page-cart" class="page">
+  <div class="cart-layout">
+    <div>
+      <div style="padding-top:2rem">
+        <div class="section-label">Your Cart</div>
+        <h2 class="section-title" style="margin-bottom:2rem">Order <span class="text-grad">Summary</span></h2>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div id="emptyCart" style="text-align:center;padding:4rem 2rem;color:var(--text3)">
+          <div style="font-size:3rem;margin-bottom:1rem">🛒</div>
+          <p>Your cart is empty. <a href="#" onclick="showPage('services')" style="color:var(--accent)">Browse services →</a></p>
+        </div>
+      </div>
+      <div class="custom-request" onclick="showPage('contact')" style="margin-top:1.5rem">
+        + Add a custom service request
+      </div>
+    </div>
+    <div>
+      <div style="padding-top:2rem;margin-bottom:1.5rem">
+        <h3 style="font-size:1.2rem">Payment Summary</h3>
+      </div>
+      <div class="order-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+        <div class="summary-row"><span>Discount</span><span style="color:#00c77a">— $0</span></div>
+        <div class="summary-row"><span>Setup Fee</span><span>Free</span></div>
+        <div class="summary-row total"><span>Total</span><span class="amount" id="cartTotal">$0</span></div>
+        <a class="order-btn" href="#" onclick="checkout()" style="margin-top:1.5rem;display:block">Proceed to Checkout →</a>
+        <p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:1rem">🔒 Secure checkout · SSL encrypted</p>
+        <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:1rem;font-size:1.25rem">💳 🏦 💰</div>
+      </div>
+      <div style="margin-top:1.5rem;padding:1.25rem;background:rgba(0,199,122,0.05);border:1px solid rgba(0,199,122,0.2);border-radius:var(--r)">
+        <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00c77a;margin-bottom:0.5rem">✓ Money-Back Guarantee</div>
+        <p style="font-size:0.825rem;color:var(--text2)">Not satisfied? We'll work until you are — or issue a full refund within 14 days.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Button -->
+<a class="whatsapp-btn" href="https://wa.me/212688907147" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Ayekiu</div>
+      <p>Smart digital solutions for entrepreneurs, startups, and growing businesses worldwide.</p>
+      <div class="social-links" style="margin-top:1.5rem">
+        <a class="social-link" href="https://www.instagram.com/ayekiu.ai/" target="_blank" title="Instagram">📸</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('services')">Brand Identity</a>
+        <a href="#" onclick="showPage('services')">Social Media</a>
+        <a href="#" onclick="showPage('services')">Website Development</a>
+        <a href="#" onclick="showPage('services')">Automation</a>
+        <a href="#" onclick="showPage('services')">SEO & Marketing</a>
+        <a href="#" onclick="showPage('services')">E-Commerce</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+        <a href="#">Blog</a>
+        <a href="#">Case Studies</a>
+        <a href="#">Careers</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Stay Updated</h4>
+      <p style="font-size:0.85rem;color:var(--text3);margin-bottom:0.75rem">Get tips, insights, and exclusive offers.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Your email">
+        <button onclick="showToast('🎉 Subscribed!')">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Ayekiu. All rights reserved.</span>
+    <div style="display:flex;gap:1.5rem">
+      <a href="#" style="color:inherit">Privacy Policy</a>
+      <a href="#" style="color:inherit">Terms of Service</a>
+      <a href="#" style="color:inherit">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// State
+let cart = [];
+let cartCount = 0;
+
+// Services data
+const services = {
+  branding: {
+    icon: '🎨',
+    title: 'Brand Identity Package',
+    desc: 'Build a brand that commands attention and earns trust. Our complete brand identity service gives you everything you need to look professional, consistent, and memorable across every touchpoint.',
+    prices: {Basic: 299, Standard: 499, Premium: 799},
+    features: ['Logo Design', 'Color Palette', 'Typography System', 'Brand Guidelines', 'Business Card', 'Social Media Kit', 'Email Signature', 'Favicon'],
+    addToCartPrice: '$299'
+  },
+  social: {
+    icon: '📱',
+    title: 'Social Media Management',
+    desc: 'Your brand presence on autopilot. We create compelling content, grow your audience, and keep your community engaged so you can focus on running your business.',
+    prices: {Basic: 199, Standard: 349, Premium: 599},
+    features: ['Content Creation', 'Scheduling & Posting', 'Community Management', 'Story Management', 'Analytics Reports', 'Hashtag Strategy', 'Influencer Outreach', 'Ad Campaign Support'],
+    addToCartPrice: '$199/mo'
+  },
+  web: {
+    icon: '🌐',
+    title: 'Website Development',
+    desc: 'A website that works as hard as you do. We design and build fast, beautiful, conversion-optimized websites that turn visitors into customers — on any device.',
+    prices: {Basic: 799, Standard: 1499, Premium: 2999},
+    features: ['Custom Design', 'Mobile Responsive', 'SEO Ready', 'Fast Loading', 'CMS Integration', 'Contact Forms', 'Analytics Setup', '3 Months Support'],
+    addToCartPrice: '$799'
+  },
+  automation: {
+    icon: '⚡',
+    title: 'Business Automation',
+    desc: 'Stop doing manually what a machine can do better. We identify, design, and implement automation workflows that save you hours every week and eliminate human error.',
+    prices: {Basic: 149, Standard: 299, Premium: 599},
+    features: ['Workflow Audit', 'CRM Automation', 'Email Sequences', 'Lead Capture', 'Zapier / Make Setup', 'Reporting Dashboards', 'Notification Systems', '2 Weeks Support'],
+    addToCartPrice: '$149'
+  },
+  seo: {
+    icon: '📈',
+    title: 'SEO & Digital Marketing',
+    desc: 'Get found by the right people at the right time. We build data-driven SEO and content marketing strategies that drive sustainable organic growth.',
+    prices: {Basic: 249, Standard: 449, Premium: 799},
+    features: ['SEO Audit', 'Keyword Research', 'On-Page Optimization', '4 Blog Articles/mo', 'Link Building', 'Google Analytics', 'Monthly Reports', 'Competitor Analysis'],
+    addToCartPrice: '$249/mo'
+  },
+  ecommerce: {
+    icon: '🛒',
+    title: 'E-Commerce Solutions',
+    desc: 'Launch or level up your online store. We set up, design, and optimize your e-commerce platform for maximum conversions and seamless customer experience.',
+    prices: {Basic: 1299, Standard: 2299, Premium: 3999},
+    features: ['Platform Setup', 'Product Catalog', 'Payment Integration', 'Shipping Config', 'Inventory System', 'Conversion Optimization', 'Email Recovery', 'Launch Support'],
+    addToCartPrice: '$1,299'
+  }
+};
+
+// Navigation
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showServiceDetail(serviceId) {
+  const s = services[serviceId];
+  if (!s) return;
+  
+  let currentTier = 'Basic';
+  
+  const header = document.getElementById('detailHeader');
+  header.innerHTML = `
+    <div>
+      <div style="font-size:3rem;margin-bottom:1rem">${s.icon}</div>
+      <h1 class="detail-title">${s.title}</h1>
+      <p class="detail-desc">${s.desc}</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem">
+
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Book a Free Call →</a>
+      </div>
+    </div>
+    <div class="detail-price-box">
+      <div class="tiers">
+        <button class="tier-btn active" onclick="selectTier(this,'Basic',${s.prices.Basic},'${serviceId}')">Basic</button>
+        <button class="tier-btn" onclick="selectTier(this,'Standard',${s.prices.Standard},'${serviceId}')">Standard</button>
+        <button class="tier-btn" onclick="selectTier(this,'Premium',${s.prices.Premium},'${serviceId}')">Premium</button>
+      </div>
+      <div class="tier-price" id="tierPrice" style="font-size:1.5rem;margin:1rem 0 0.25rem">Contact for pricing</div>
+      <div class="tier-desc" id="tierDesc">One-time payment · Unlimited revisions</div>
+      <a class="order-btn" href="#" onclick="showPage('contact')">Get a Quote →</a>
+      <a class="order-btn" href="#" onclick="showPage('contact')" style="background:transparent;border:1px solid var(--border);color:var(--text);margin-top:0.75rem;box-shadow:none">Book a Call</a>
+    </div>
+  `;
+  
+  document.getElementById('detailIncludedTitle').textContent = 'Everything in ' + s.title;
+  document.getElementById('detailIncludes').innerHTML = s.features.map(f => `
+    <div class="include-item"><span class="include-icon">✓</span> ${f}</div>
+  `).join('');
+  
+  showPage('detail');
+}
+
+function selectTier(btn, tier, price, serviceId) {
+  document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tierPrice').textContent = 'Contact for pricing';
+  document.getElementById('tierDesc').textContent = tier === 'Premium' ? 'Best value · Priority support included' : 'One-time payment · Unlimited revisions';
+}
+
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+
+// Cart
+function addToCart(name, price, event) {
+  if (event) event.stopPropagation();
+  cart.push({name, price, id: Date.now()});
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  updateCartDisplay();
+  showToast('✓ Added to cart: ' + name);
+}
+
+function updateCartDisplay() {
+  const container = document.getElementById('cartItems');
+  const emptyMsg = document.getElementById('emptyCart');
+  if (cart.length === 0) {
+    emptyMsg.style.display = 'block';
+    document.getElementById('cartSubtotal').textContent = '$0';
+    document.getElementById('cartTotal').textContent = '$0';
+    return;
+  }
+  emptyMsg.style.display = 'none';
+  
+  // Rebuild cart items (keep empty msg)
+  const items = container.querySelectorAll('.cart-item');
+  items.forEach(i => i.remove());
+  
+  let total = 0;
+  cart.forEach(item => {
+    const num = parseFloat(item.price.replace(/[^0-9.]/g,''));
+    if (!isNaN(num)) total += num;
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <div class="cart-item-icon">🛍️</div>
+      <div class="cart-item-info"><h4>${item.name}</h4><span>${item.price}</span></div>
+      <div class="cart-item-price">${item.price}</div>
+      <button class="remove-btn" onclick="removeFromCart(${item.id})">✕</button>
+    `;
+    container.appendChild(el);
+  });
+  
+  document.getElementById('cartSubtotal').textContent = '$' + total.toLocaleString();
+  document.getElementById('cartTotal').textContent = '$' + total.toLocaleString();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  cartCount = cart.length;
+  document.getElementById('cart-count').textContent = cartCount;
+  updateCartDisplay();
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    showToast('Your cart is empty!');
+    return;
+  }
+  showToast('🎉 Redirecting to checkout...');
+  setTimeout(() => showPage('contact'), 1200);
+}
+
+// FAQ
+function toggleFaq(item) {
+  item.classList.toggle('open');
+}
+
+// Filters
+function filterServices(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pricing-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// Calculator
+function toggleCalc(option) {
+  option.classList.toggle('selected');
+  const total = Array.from(document.querySelectorAll('.calc-option.selected'))
+    .reduce((sum, el) => sum + parseInt(el.dataset.price), 0);
+  document.getElementById('calcTotal').textContent = total > 0 ? "Let's talk price →" : "Select services above";
+}
+
+// Toast
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Form
+function submitForm() {
+  showToast('🎉 Message sent! We\'ll be in touch shortly.');
+}
+
+// Sticky nav
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entri
